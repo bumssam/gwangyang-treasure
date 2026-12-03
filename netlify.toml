@@ -1,0 +1,22 @@
+# 광양 보물찾기 탐험대 — Netlify 설정
+[build]
+  publish = "public"          # 화면 파일이 있는 폴더
+  command = "echo '빌드할 것 없음'"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"     # kb.js 를 함수에 함께 묶어 줌
+
+# 화면에서 /api/chat 으로 부르면 GPT 연결 함수로 이어 줌
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

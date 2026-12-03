@@ -1,0 +1,10 @@
+{
+  "name": "gwangyang-treasure",
+  "private": true,
+  "type": "module",
+  "description": "초등 3학년 우리 고장(광양) 조사 — Netlify + GPT 해설사 챗봇",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "engines": { "node": ">=18" }
+}
